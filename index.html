@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Week 2 API</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+    h1 { font-size: 2rem; color: #f8fafc; margin-bottom: .25rem; }
+    .badge {
+      display: inline-block;
+      background: #ef4444;
+      color: white;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .2rem .6rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    h2 { font-size: 1rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; margin: 1.5rem 0 .75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th { text-align: left; padding: .5rem .75rem; background: #0f172a; color: #64748b; font-weight: 600; }
+    td { padding: .5rem .75rem; border-top: 1px solid #334155; }
+    .method { font-weight: 700; color: #38bdf8; }
+    .method.post { color: #4ade80; }
+    code {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: .15rem .4rem;
+      font-family: 'Fira Code', monospace;
+      font-size: .85em;
+      color: #fbbf24;
+    }
+    pre {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: .82rem;
+      line-height: 1.7;
+      color: #7dd3fc;
+      font-family: 'Fira Code', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Week 2 Assignment</div>
+    <h1>My Week 2 API!</h1>
+
+    <h2>Endpoints</h2>
+    <table>
+      <tr>
+        <th>Method</th><th>Route</th><th>Response</th>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/</code></td>
+        <td>This page (static HTML)</td>
+      </tr>
+      <tr>
+        <td><span class="method post">POST</span></td>
+        <td><code>/user</code></td>
+        <td>"Hello, [name]!" — requires name &amp; email</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/user/:id</code></td>
+        <td>"User [id] profile"</td>
+      </tr>
+    </table>
+
+    <h2>Test with curl</h2>
+    <pre># POST /user
+curl -X POST http://localhost:3000/user \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alice","email":"alice@example.com"}'
+
+# GET /user/:id
+curl http://localhost:3000/user/42
+
+# Missing fields → 400
+curl -X POST http://localhost:3000/user \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alice"}'</pre>
+  </div>
+</body>
+</html>
